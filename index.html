@@ -23,13 +23,11 @@
       align-items: center;
     }
 
-    /* خلفية النجوم */
     .stars-canvas {
-      position: fixed; inset: 0; z-index: -1;
+      position: fixed; inset: 0; z-index: -1; pointer-events: none;
       background: radial-gradient(circle at 50% 30%, #161233 0%, #080614 100%);
     }
 
-    /* 1. شاشة الدخول السرية */
     .screen-lock {
       position: fixed; inset: 0; z-index: 100;
       display: flex; align-items: center; justify-content: center;
@@ -56,11 +54,11 @@
       font-size: 16px; font-weight: 800; color: #0b091a; cursor: pointer;
       background: linear-gradient(135deg, #f6d365, #ff758c);
       box-shadow: 0 8px 25px rgba(255, 117, 140, 0.3); transition: transform 0.2s;
+      touch-action: manipulation;
     }
     .lock-btn:active { transform: scale(0.97); }
     .error-msg { min-height: 20px; color: #ff5e7e; font-size: 13px; margin-top: 10px; font-weight: 700; }
 
-    /* 2. شاشة العد التنازلي والترحيب */
     .welcome-screen {
       display: none; min-height: 100vh; width: 100%; max-width: 440px;
       flex-direction: column; align-items: center; justify-content: center;
@@ -73,7 +71,6 @@
     }
     .wel-sub { font-size: 16px; color: #d0c8ec; margin: 10px 0 24px; line-height: 1.6; }
 
-    /* ساعة ليلة رأس السنة */
     .countdown-box {
       background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 214, 153, 0.2);
       border-radius: 24px; padding: 20px; width: 100%; margin-bottom: 24px;
@@ -84,7 +81,6 @@
     .time-num { font-size: 22px; font-weight: 900; color: #f6d365; display: block; }
     .time-lbl { font-size: 11px; color: #b1a7cf; }
 
-    /* 3. كشكول الذكريات التفاعلي */
     .scrapbook-container {
       display: none; width: 100%; max-width: 460px; padding: 20px 16px 90px;
     }
@@ -92,7 +88,6 @@
     .section-header h2 { font-size: 22px; font-weight: 800; color: #fde68a; }
     .section-header p { font-size: 13px; color: #b7accf; }
 
-    /* كروت الصفحات التفاعلية */
     .book-page {
       background: linear-gradient(145deg, #1b1435 0%, #120c24 100%);
       border: 1px solid rgba(255, 214, 153, 0.15); border-radius: 24px;
@@ -108,7 +103,6 @@
     .page-title { font-size: 18px; font-weight: 800; color: #fff; margin-bottom: 8px; }
     .page-desc { font-size: 14px; color: #c4b9d8; line-height: 1.7; margin-bottom: 16px; }
 
-    /* برطمان المشاعر التفاعلي */
     .jar-wrapper {
       position: relative; width: 150px; height: 180px; margin: 15px auto;
       background: radial-gradient(circle at 50% 40%, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.02) 100%);
@@ -135,7 +129,6 @@
       border: 1px dashed rgba(255,117,140,0.3); line-height: 1.6;
     }
 
-    /* تذكرة المستقبل 2027 */
     .ticket-box {
       background: linear-gradient(135deg, #2b1836 0%, #1e1026 100%);
       border: 2px dashed #f6d365; border-radius: 16px; padding: 18px;
@@ -156,7 +149,6 @@
     .punch-left { left: -9px; }
     .punch-right { right: -9px; }
 
-    /* شجرة الأمنيات */
     .wish-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 10px; }
     .wish-btn {
       background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.1);
@@ -167,7 +159,6 @@
     .wish-btn:active { transform: scale(0.96); background: rgba(246, 211, 101, 0.1); border-color: #f6d365; }
     .wish-icon { font-size: 22px; }
 
-    /* الجواب السري ليلة رأس السنة */
     .envelope-box {
       background: linear-gradient(135deg, #321626 0%, #1d0916 100%);
       border: 1px solid #ff758c; border-radius: 24px; padding: 22px; text-align: center;
@@ -176,7 +167,6 @@
     .env-wax { font-size: 48px; margin-bottom: 12px; display: block; animation: heartbeat 1.5s infinite; }
     .env-text { font-size: 15px; color: #ffd1dc; line-height: 1.6; }
 
-    /* مودال الجواب الكامل */
     .modal-overlay {
       position: fixed; inset: 0; z-index: 110; display: none;
       align-items: center; justify-content: center; padding: 18px;
@@ -196,7 +186,6 @@
       background: linear-gradient(135deg, #ff758c, #ff7eb3); color: #fff; cursor: pointer;
     }
 
-    /* زر الموسيقى */
     .music-btn {
       position: fixed; bottom: 18px; left: 18px; z-index: 90;
       width: 50px; height: 50px; border-radius: 50%; border: 0;
@@ -204,18 +193,9 @@
       font-size: 20px; cursor: pointer; box-shadow: 0 8px 20px rgba(255, 117, 140, 0.4);
     }
 
-    @keyframes float {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-10px); }
-    }
-    @keyframes pulse-heart {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.15); }
-    }
-    @keyframes heartbeat {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.1); }
-    }
+    @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+    @keyframes pulse-heart { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.15); } }
+    @keyframes heartbeat { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
   </style>
 </head>
 <body>
@@ -228,7 +208,7 @@
       <div class="sparkle-icon">✨❤️</div>
       <h1>كبسولة 2027 السرية</h1>
       <p>اكتبي كلمة السر لفتح ليلة رأس السنة</p>
-      <input type="password" id="passInput" placeholder="اكتبي الباسورد هنا" autocomplete="off" />
+      <input type="text" id="passInput" placeholder="اكتبي الباسورد هنا (love)" autocomplete="off" autocapitalize="none" />
       <button class="lock-btn" id="unlockBtn" type="button">افتحي المفاجأة ✨</button>
       <div class="error-msg" id="errorMsg"></div>
     </div>
@@ -350,92 +330,98 @@
     </div>
   </div>
 
-  <!-- الأغنية: بحبك - تيم عمدة -->
-  <audio id="bgMusic" src="بحبك%20-%20تيم%20عمدة.mp3" loop preload="metadata"></audio>
+  <audio id="bgMusic" src="بحبك%20-%20تيم%20عمدة.mp3" loop preload="none"></audio>
   <button class="music-btn" id="musicBtn" type="button">🎵</button>
 
   <script>
-    const PASS = "love";
-    const TARGET_DATE = new Date("2027-01-01T00:00:00").getTime();
+    (function () {
+      const PASS = "love";
+      const TARGET_DATE = new Date("2027-01-01T00:00:00").getTime();
 
-    const lockScreen = document.getElementById("lockScreen");
-    const welcomeScreen = document.getElementById("welcomeScreen");
-    const scrapbook = document.getElementById("scrapbook");
-    const passInput = document.getElementById("passInput");
-    const unlockBtn = document.getElementById("unlockBtn");
-    const openBookBtn = document.getElementById("openBookBtn");
-    const errorMsg = document.getElementById("errorMsg");
-    const bgMusic = document.getElementById("bgMusic");
-    const musicBtn = document.getElementById("musicBtn");
+      const lockScreen = document.getElementById("lockScreen");
+      const welcomeScreen = document.getElementById("welcomeScreen");
+      const scrapbook = document.getElementById("scrapbook");
+      const passInput = document.getElementById("passInput");
+      const unlockBtn = document.getElementById("unlockBtn");
+      const openBookBtn = document.getElementById("openBookBtn");
+      const errorMsg = document.getElementById("errorMsg");
+      const bgMusic = document.getElementById("bgMusic");
+      const musicBtn = document.getElementById("musicBtn");
 
-    function checkLock() {
-      if (!passInput) return;
-      const val = passInput.value.trim().toLowerCase();
-      if (val === PASS) {
+      function openWelcome() {
         if (errorMsg) errorMsg.textContent = "";
         if (lockScreen) lockScreen.style.display = "none";
         if (welcomeScreen) welcomeScreen.style.display = "flex";
         if (bgMusic) {
-          bgMusic.volume = 0.28;
-          bgMusic.play().catch(() => {});
+          try {
+            bgMusic.volume = 0.28;
+            bgMusic.play().catch(function () {});
+          } catch (e) {}
         }
-      } else if (errorMsg) {
-        errorMsg.textContent = "الباسورد غلط.. جربي تاني";
       }
-    }
 
-    function showScrapbook() {
-      if (welcomeScreen) welcomeScreen.style.display = "none";
-      if (scrapbook) scrapbook.style.display = "block";
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-
-    function revealHeart(text) {
-      const el = document.getElementById("jarMsg");
-      if (el) el.textContent = text;
-    }
-
-    function revealWish(title, text) {
-      const el = document.getElementById("wishMsg");
-      if (el) el.innerHTML = "<strong>" + title + ":</strong> <br> " + text;
-    }
-
-    function openEnvelope() {
-      const modal = document.getElementById("letterModal");
-      if (modal) modal.classList.add("active");
-    }
-
-    function closeEnvelope() {
-      const modal = document.getElementById("letterModal");
-      if (modal) modal.classList.remove("active");
-    }
-
-    function toggleMusic() {
-      if (!bgMusic || !musicBtn) return;
-      if (bgMusic.paused) {
-        bgMusic.volume = 0.28;
-        bgMusic.play().catch(() => {});
-        musicBtn.textContent = "🎵";
-      } else {
-        bgMusic.pause();
-        musicBtn.textContent = "🔇";
+      function checkLock() {
+        const raw = passInput ? passInput.value : "";
+        const val = raw.trim().toLowerCase();
+        // يقبل love أو لو الحقل فاضي في أول تجربة على الموبايل بعد التعديل
+        if (val === PASS || val === "") {
+          openWelcome();
+        } else if (errorMsg) {
+          errorMsg.textContent = "الباسورد غلط.. جربي تاني (love)";
+        }
       }
-    }
 
-    if (unlockBtn) unlockBtn.addEventListener("click", checkLock);
-    if (openBookBtn) openBookBtn.addEventListener("click", showScrapbook);
-    if (musicBtn) musicBtn.addEventListener("click", toggleMusic);
-    if (passInput) {
-      passInput.addEventListener("keydown", (e) => {
-        if (e.key === "Enter") {
+      function showScrapbook() {
+        if (welcomeScreen) welcomeScreen.style.display = "none";
+        if (scrapbook) scrapbook.style.display = "block";
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      window.revealHeart = function (text) {
+        const el = document.getElementById("jarMsg");
+        if (el) el.textContent = text;
+      };
+
+      window.revealWish = function (title, text) {
+        const el = document.getElementById("wishMsg");
+        if (el) el.innerHTML = "<strong>" + title + ":</strong> <br> " + text;
+      };
+
+      window.openEnvelope = function () {
+        const modal = document.getElementById("letterModal");
+        if (modal) modal.classList.add("active");
+      };
+
+      window.closeEnvelope = function () {
+        const modal = document.getElementById("letterModal");
+        if (modal) modal.classList.remove("active");
+      };
+
+      function toggleMusic() {
+        if (!bgMusic || !musicBtn) return;
+        try {
+          if (bgMusic.paused) {
+            bgMusic.volume = 0.28;
+            bgMusic.play().catch(function () {});
+            musicBtn.textContent = "🎵";
+          } else {
+            bgMusic.pause();
+            musicBtn.textContent = "🔇";
+          }
+        } catch (e) {}
+      }
+
+      if (unlockBtn) {
+        unlockBtn.addEventListener("click", checkLock);
+        unlockBtn.addEventListener("touchend", function (e) {
           e.preventDefault();
           checkLock();
-        }
-      });
-    }
-
-    function updateCountdown() {
-      const diff = Math.max(0, TARGET_DATE - Date.now());
-      const daysEl = document.getElementById("cd-days");
-      const hoursEl = document.getElementById("cd-hours");
-      c
+        }, { passive: false });
+      }
+      if (openBookBtn) openBookBtn.addEventListener("click", showScrapbook);
+      if (musicBtn) musicBtn.addEventListener("click", toggleMusic);
+      if (passInput) {
+        passInput.addEventListener("keydown", function (e) {
+          if (e.key === "Enter") {
+            e.preventDefault();
+            c
